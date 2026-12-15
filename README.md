@@ -1,135 +1,136 @@
-# Vision-Based Voice and Text Command Control of a Robotic System Using Natural Language Processing
+# 🤖 Vision-Based Voice and Text Command Control of a Robotic System Using Natural Language Processing
 
-**Undergraduate Thesis · Mechatronics Engineering · RUET · 2026**
+**Undergraduate Thesis | Mechatronics Engineering | RUET | 2026**
 
-A bilingual Bengali-English robotic system that combines natural language understanding, speech recognition, and computer vision for human-robot interaction.
-
-[![GitHub](https://img.shields.io/badge/GitHub-Repository-181717?logo=github)](https://github.com/Krisna-paul/Vision-Based-Robotic-System-Thesis)
-[![Hugging Face](https://img.shields.io/badge/Hugging%20Face-Dataset-FFD21E?logo=huggingface)](https://huggingface.co/datasets/Krisna34/BengaliRoboNLP-Robotic-Vision)
-[![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+A bilingual Bengali-English robotic system integrating Natural Language Processing (NLP), Automatic Speech Recognition (ASR), and Computer Vision for natural human-robot interaction.
 
 ---
 
-## Overview
+## 📌 Project Overview
 
-This project presents a voice- and text-controlled mobile robotic system capable of understanding **Bengali, English, and code-switched commands**.
+This project presents the design and implementation of a vision-based, voice- and text-controlled mobile robotic system capable of understanding Bengali, English, and code-switched commands.
 
-The system integrates three main capabilities:
+The system integrates multilingual natural language understanding, speech recognition, and visual perception to interpret human instructions and interact with objects in its environment.
 
-- **Natural Language Understanding:** MuRIL interprets user commands and identifies the intended robotic action.
-- **Speech Recognition:** Voice commands are converted into text for further processing.
-- **Computer Vision:** YOLO-based object detection identifies relevant objects from camera input.
+A robotic manipulator is mounted on a four-wheel mobile robotic platform. Users can communicate with the robot through voice or text commands, enabling mobile navigation and object manipulation tasks.
 
-A robotic arm is mounted on a four-wheel mobile platform. The user can interact with the robot through voice or text, combining language-based commands with visual information to perform navigation and object-interaction tasks.
+The main objective is to investigate how multilingual natural language understanding and computer vision can be integrated into a practical robotic system for human-robot interaction.
 
-The system uses a host computer for NLP, speech processing, and computer vision, while an ESP32 handles low-level hardware control.
+## 🏗️ System Architecture
 
-## System architecture
+The proposed system follows a modular architecture in which speech processing, natural language understanding, visual perception, command processing, and embedded hardware control work together.
 
-The system follows a modular processing pipeline:
+### Processing Pipeline
+
+1. **User Input:** The user provides a command in Bengali, English, or code-switched language through voice or text.
+2. **Speech Recognition:** Voice input is converted into text through the ASR module.
+3. **Natural Language Understanding:** The fine-tuned MuRIL model identifies the intended robotic command.
+4. **Visual Perception:** YOLO-based object detection processes camera input to identify relevant objects.
+5. **Command Processing:** Language understanding and visual information are used to determine the intended robotic action.
+6. **Robot Communication:** Structured commands are transmitted from the host computer to the ESP32.
+7. **Actuation:** The mobile platform and robotic manipulator execute the corresponding actions.
+
+### System Architecture Diagram
 
 ```mermaid
 flowchart TD
-    A[User Input] --> B[Voice or Text]
-    B --> C[Speech Recognition]
-    C --> D[MuRIL-based NLU]
-    B --> D
+    A[User] --> B[Voice / Text Input]
+
+    B --> C[Speech Recognition - ASR]
+    C --> D[MuRIL-based Natural Language Understanding]
+
+    B -->|Text Input| D
 
     E[Camera Input] --> F[YOLO Object Detection]
 
     D --> G[Command Processing]
     F --> G
 
-    G --> H[ESP32 Controller]
-    H --> I[Mobile Robot]
-    H --> J[Robotic Arm]
+    G --> H[Python Robot Controller]
+    H --> I[Serial Communication]
+    I --> J[ESP32 Controller]
 
-    K[Emergency Stop] --> L[Direct Motor Stop]
+    J --> K[Four-Wheel Mobile Robot]
+    J --> L[Robotic Manipulator]
 ```
 
-**Processing flow**
+**Safety note:** The current implementation includes a software-based voice stop command. It is processed through the speech-recognition and NLP pipeline before the stop command is sent to the ESP32. It is not an independent hardware emergency-stop circuit.
 
-1. The user provides a command through voice or text.
-2. Voice input is converted into text by the speech recognition module.
-3. MuRIL identifies the intended command.
-4. The vision module detects relevant objects from camera input.
-5. The command-processing module combines the available information.
-6. Structured commands are sent to the ESP32.
-7. The mobile platform and robotic arm execute the corresponding actions.
+## ⚙️ Hardware Components
 
-> [!IMPORTANT]
-> Emergency-stop commands are designed to bypass the normal AI processing pipeline and trigger a direct motor-control stop.
-
-## Hardware
-
-| Component | Purpose |
+| Component | Function |
 |---|---|
-| ESP32 | Main embedded control unit |
-| Four DC motors | Mobile platform locomotion |
+| ESP32 | Embedded hardware control |
+| Four DC motors | Mobile robot locomotion |
 | Motor driver | DC motor control |
-| Servo motors | Robotic arm actuation |
-| PCA9685 | Servo control interface |
-| MG996 servos | Arm movement |
-| Camera | Visual input |
-| Host computer | NLP, speech processing, and computer vision |
+| Servo motors | Robotic manipulator actuation |
+| PCA9685 | Servo motor control interface |
+| MG996 servos | Robotic arm movement |
+| Camera | Visual input and object detection |
+| Laptop / Host Computer | NLP, speech processing, and computer vision |
 
-The ESP32 manages the actuators. Computationally intensive processing runs on the host computer.
+The ESP32 handles actuator control, while computationally intensive NLP and computer vision operations run on the host computer.
 
-## Software and technologies
+## 💻 Software and Technologies
 
 | Technology | Application |
 |---|---|
-| Python | Main application |
-| PyTorch / Transformers | Model implementation |
+| Python | Main application development |
+| PyTorch | Deep learning implementation |
+| Hugging Face Transformers | NLP model implementation |
 | MuRIL | Bengali-English command understanding |
+| Vosk | Speech recognition |
 | YOLOv8 / YOLO11 | Object detection experiments |
 | OpenCV | Image processing and camera input |
-| ESP32 / Arduino IDE | Embedded control |
+| MiDaS | Depth estimation module |
+| ESP32 / Arduino IDE | Embedded robotic control |
 | PCA9685 | Servo control interface |
 
-## Natural language understanding
+## 🧠 Natural Language Understanding
 
-The NLP module focuses on understanding robotic commands expressed in Bengali, English, and code-switched language.
+A major contribution of this project is the investigation of multilingual and code-switched robotic command understanding, particularly for Bengali and English.
 
-The **BengaliRoboNLP** dataset was developed for evaluating multilingual robotic command understanding.
+The MuRIL transformer model is used to understand user instructions and classify them into predefined robotic command intents.
 
-### Dataset details
+### BengaliRoboNLP Dataset
+
+A dataset named **BengaliRoboNLP** was developed for evaluating Bengali-English robotic command understanding.
 
 | Property | Description |
 |---|---|
-| Dataset | BengaliRoboNLP |
+| Dataset name | BengaliRoboNLP |
 | Languages | Bengali, English, and code-switched |
-| Utterances | 1,872 |
-| Speakers | 24 |
+| Total utterances | 1,872 |
+| Number of speakers | 24 |
 | Intent categories | 5 |
 | Application | Robotic command understanding |
 
-### Model evaluation
+### Model Evaluation
 
-The experiments compared the following approaches:
+The experiments compared several approaches:
 
-- Rule-based classification
+- Rule-Based Classification
 - TF-IDF with Logistic Regression
 - DistilBERT
 - Multilingual BERT (mBERT)
 - MuRIL
 
-**Reported MuRIL results**
+**Reported MuRIL performance:**
 
-| Evaluation metric | Score |
+| Evaluation Metric | Score |
 |---|---:|
 | Weighted F1-score | **0.9292** |
 | Code-switched F1-score | **0.9598** |
 
-These results highlight MuRIL's performance on the evaluated Bengali-English robotic command dataset.
+These results demonstrate the effectiveness of MuRIL for the evaluated Bengali-English robotic command dataset.
 
-## Computer vision
+## 👁️ Computer Vision
 
-The vision module uses object detection to identify objects in the robot's environment.
+The computer vision module processes camera input to identify objects relevant to robotic interaction.
 
-YOLO-based models were investigated for detecting objects relevant to robotic interaction.
+YOLO-based object detection models were investigated and evaluated using a custom visual dataset.
 
-### Dataset organization
+### Dataset Organization
 
 The visual dataset contains eight object classes and is organized into training, validation, and testing subsets.
 
@@ -146,20 +147,20 @@ vision_dataset/
     └── labels/
 ```
 
-### Experimental results
+### Experimental Results
 
 The computer vision experiments included YOLOv8 and YOLO11 models.
 
-The reported YOLOv8m results improved as follows:
+The reported YOLOv8m evaluation results improved as follows:
 
 | Metric | Initial | Improved |
 |---|---:|---:|
 | mAP@50 | 0.964 | **0.976** |
 | mAP@50–95 | 0.599 | **0.658** |
 
-These are experimental evaluation results and do not represent guaranteed performance in every real-world environment.
+These values represent experimental model evaluation results and should not be interpreted as guaranteed performance in every real-world environment.
 
-## Repository structure
+## 📂 Repository Structure
 
 ```text
 Vision-Based-Robotic-System-Thesis/
@@ -170,6 +171,7 @@ Vision-Based-Robotic-System-Thesis/
 ├── Thesis_project_Code/
 │   ├── esp32/
 │   │   └── esp32_robot.ino
+│   │
 │   ├── README.md
 │   ├── asr.py
 │   ├── color_utils.py
@@ -184,7 +186,9 @@ Vision-Based-Robotic-System-Thesis/
 └── README.md
 ```
 
-## Getting started
+**Note:** The thesis PDF is shown using its original filename. If you rename it, update this entry and the thesis link accordingly.
+
+## 🚀 Installation and Setup
 
 ### Prerequisites
 
@@ -193,8 +197,9 @@ Vision-Based-Robotic-System-Thesis/
 - ESP32 development environment
 - Camera connected to the host computer
 - Required robotic hardware
+- Trained model files and speech-recognition model assets
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/Krisna-paul/Vision-Based-Robotic-System-Thesis.git
@@ -202,13 +207,13 @@ git clone https://github.com/Krisna-paul/Vision-Based-Robotic-System-Thesis.git
 cd Vision-Based-Robotic-System-Thesis
 ```
 
-### 2. Navigate to the code directory
+### 2. Navigate to the Project Code
 
 ```bash
 cd Thesis_project_Code
 ```
 
-### 3. Create a virtual environment
+### 3. Create a Virtual Environment
 
 ```bash
 python -m venv .venv
@@ -220,39 +225,43 @@ Activate it on Windows:
 .venv\Scripts\Activate.ps1
 ```
 
-### 4. Install dependencies
+### 4. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 5. Configure the system
+### 5. Configure the System
 
 Before running the application:
 
-1. Review the settings in `config.py`.
+1. Check the configuration settings in `config.py`.
 2. Configure the camera and model paths.
-3. Verify ESP32 serial communication settings.
-4. Connect the motor driver and servo controller.
-5. Check the power supply and common ground connections.
+3. Obtain and place the required trained model files in their configured locations.
+4. Configure the speech-recognition model paths.
+5. Verify ESP32 serial communication settings.
+6. Connect the motor driver and servo controller.
+7. Verify power supply and common ground connections.
 
-### 6. Run the application
+Model weights and other large assets may need to be obtained separately. Check the project configuration and code-level README for the expected paths.
+
+### 6. Run the Application
 
 ```bash
 python main.py
 ```
 
-> [!NOTE]
-> Running the complete system requires the appropriate model files, configured devices, and connected robotic hardware. Check the project configuration and source code for implementation-specific requirements.
+Successful execution requires the appropriate model assets, configured devices, dependencies, and connected robotic hardware.
 
-## Dataset
+## 📊 Dataset Availability
 
 The associated voice and vision datasets are hosted separately on Hugging Face.
 
-**Dataset repository:**  
+**Dataset Repository:**
+
 [BengaliRoboNLP-Robotic-Vision](https://huggingface.co/datasets/Krisna34/BengaliRoboNLP-Robotic-Vision)
 
-The repository contains:
+The dataset repository contains:
 
 - Bengali-English voice recordings for robotic command research.
 - Annotated images for object detection experiments.
@@ -260,59 +269,62 @@ The repository contains:
 
 Access and redistribution are subject to the dataset repository's availability and applicable permissions.
 
-## Project contributions
+## 🔬 Research Contributions
 
-The main contributions of this work include:
+The main contributions of this undergraduate thesis include:
 
 - Development of a Bengali-English voice- and text-controlled robotic system.
 - Investigation of multilingual and code-switched robotic command understanding using MuRIL.
+- Development and evaluation of the BengaliRoboNLP dataset.
 - Integration of natural language understanding with visual object detection.
-- Development of a mobile robotic platform with a robotic arm.
+- Development of a mobile robotic platform with a robotic manipulator.
 - Implementation of an embedded control architecture using ESP32.
 - Evaluation of NLP and computer vision models for human-robot interaction.
 
-## Limitations and future work
+## 🔭 Limitations and Future Work
 
-Potential directions for further development include:
+The current system provides a foundation for multilingual human-robot interaction. Several areas can be explored further:
 
-- Improving speech recognition under noisy conditions.
+- Improving speech recognition performance under noisy conditions.
 - Enhancing generalization to unseen speakers and commands.
 - Improving real-time object detection and visual perception.
 - Developing more robust object localization and manipulation.
-- Integrating advanced robotic planning and control.
+- Improving robot motion control and safety mechanisms.
+- Integrating more advanced robotic planning and control.
 - Extending the system toward dynamic and unstructured environments.
 
-## Thesis information
+## 🎓 Thesis Information
 
 | Field | Details |
 |---|---|
-| Title | Vision Based Voice and Text Command Control of Robotic System Using Natural Language Processing |
-| Author | Krisna Chandra Paul |
-| Co-author | Tanjim Samad Swapnil |
-| Department | Mechatronics Engineering |
-| Institution | Rajshahi University of Engineering & Technology (RUET), Bangladesh |
-| Year | 2026 |
-| Supervisor | Robiul Islam Sarkar |
+| **Thesis Title** | Vision Based Voice and Text Command Control of Robotic System Using Natural Language Processing |
+| **Author** | Krisna Chandra Paul |
+| **Co-author** | Tanjim Samad Swapnil |
+| **Department** | Mechatronics Engineering |
+| **Institution** | Rajshahi University of Engineering & Technology (RUET), Bangladesh |
+| **Year** | 2026 |
+| **Thesis Supervisor** | Robiul Islam Sarkar |
 
-The complete undergraduate thesis is available in the `Thesis/` directory.
+The complete undergraduate thesis manuscript is available in the `Thesis/` directory.
 
-## Citation
+## 📖 Citation
 
 If you refer to this project in academic work, please cite the associated undergraduate thesis:
 
 ```text
 Krisna Chandra Paul, Tanjim Samad Swapnil.
-"Vision Based Voice and Text Command Control
-of Robotic System Using Natural Language Processing."
+"Vision Based Voice and Text Command Control of Robotic
+System Using Natural Language Processing."
 
-Undergraduate Thesis, Department of Mechatronics
-Engineering, Rajshahi University of Engineering
-& Technology (RUET), Bangladesh, 2026.
+Undergraduate Thesis, Department of Mechatronics Engineering,
+Rajshahi University of Engineering & Technology (RUET),
+Bangladesh, 2026.
 ```
 
-## Author
+## 👨‍💻 Author
 
-**Krisna Chandra Paul**  
+**Krisna Chandra Paul**
+
 Mechatronics Engineering Graduate  
 Rajshahi University of Engineering & Technology (RUET)
 
