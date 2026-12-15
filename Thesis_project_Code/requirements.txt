@@ -1,0 +1,23 @@
+# requirements.txt
+# Install with: pip install -r requirements.txt
+
+# Speech recognition (offline, free)
+vosk==0.3.45
+sounddevice==0.4.7
+
+# NLU (your MuRIL model)
+transformers==4.40.0
+onnxruntime==1.18.0
+numpy==1.26.4
+
+# Vision
+ultralytics==8.2.0
+opencv-python==4.9.0.80
+
+# Depth estimation
+torch==2.3.0
+torchvision==0.18.0
+timm==1.0.3
+
+# Serial communication with ESP32
+pyserial==3.5
